@@ -1,0 +1,9 @@
+# Engine 2.1.9 — LAB C interactive UI candidate
+
+LAB B: user supplied real Mac result PL/Graphite 33/33 and EN/Light 33/33 PASS (66/66). Recorded in ENGINE-219-LAB-B-RESULT.md. No installed engine change.
+
+LAB C reuses the successful integration v2 preflight (official release digest, exact 16 Lua source pins and guarded init, five native receipts/signatures, read-only DMG). Launches one isolated Polish profile and synthetic project, now with a long PHP fixture for minimap testing. User performs actual Cocoa keyboard/menu/Save/Cancel/close tab interactions and quits normally. Blocks Lua external-process calls (test containment only, not a sandbox); no actual updater data, documents, settings or signing keys copied. Do not select real files or updater actions. No installed app changes. Temporary workspace/image removed after process exit and safe detach, retained on detach failure.
+
+Automated receipt requires readiness, normal process exit, zero reported engine errors and blocked external calls in quit receipt, no project-execution marker, unchanged original sort fixture and exact single-line synthetic saved.txt (allows usual newline variants). Actual keyboard dispatch, canceled dialogs, bookmark/minimap and layout are manual observations; automated receipt alone is not proof of those individual steps. Close dirty test tabs before quitting so the synchronous quit receipt is written. Native UI runner not executed on macOS here. Python ASCII compile, texluac syntax PASS, 18 temporary fixture assertions PASS (including duplicate text, missing/malformed receipt, errors, external calls, modified original, marker, symlink rejection).
+
+Installer SHA-256 381edfb5cea5871f9edc8f2b458e6f702f54911552adc1d177d4539d282d9703. Updater execution, shell/file-operation audit and controlled migration remain outstanding. Installed LAB03 still 2.1.8; trusted files/projects only.
