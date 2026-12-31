@@ -1,0 +1,11 @@
+# Typography 1 — Native Settings 0.5 candidate
+
+Scope: native Editor pane gains Code font / Czcionka kodu selection. Keep the current font by default; Original restores the startup font. SF Mono and Menlo are offered only if the installed regular face can be resolved through AppKit/CoreText, the first face in the file matches the requested PostScript name, and Lite XL can load it with equal-width sample glyphs. SF Mono lookup also tries the native system monospaced font API when the returned PostScript name identifies SF Mono. No copying, downloading, embedding or distributing Apple font files. Unavailable saved font falls back to original while retaining the stored preference. Existing size and theme preferences, PL/EN and explicit Save/Cancel remain. Preview and native UI font changes are not part of this candidate.
+
+Geometry: native toolbar, 24 pt margins, 12 pt label-control gap, 36 pt row step with 26 pt controls, 300/336 pt editor pane depending on whitespace plugin. Actual AppKit text clipping, rendering, VoiceOver and OS appearance still require macOS acceptance.
+
+Verified in Linux: Python ASCII/syntax and Lua syntax; 31 existing Lua mock checks (preferences, palette, system appearance) plus font mock checks (availability, cancellation, SF Mono, Menlo with size, unavailable/proportional rejection, restore original, persistence and startup fallback); installer fixture for compile failure, install, settings preservation, idempotency, rollback, reinstall and local edits; geometry arithmetic for both pane variants. Actual AppKit compilation and installed font discovery are NOT verified. User has not explicitly reported 2a/2b runtime acceptance. Requires exact Native Settings 0.4 Lua baseline. The installer refuses other versions; it does not modify signed update channel, app bundle, theme plugin or user documents. Rollback restores 0.4, which ignores the new fontfamily preference and may discard that key when saving settings.
+
+Installer SHA-256: 4d2f154a198737b77ca17ddc62fda820e03747540ff1826204b2ccbd37217b08
+
+References: https://developer.apple.com/design/human-interface-guidelines/typography ; https://developer.apple.com/documentation/coretext/kctfonturlattribute ; https://developer.apple.com/documentation/coretext/ctfontmanagercreatefontdescriptorsfromurl(_:)
