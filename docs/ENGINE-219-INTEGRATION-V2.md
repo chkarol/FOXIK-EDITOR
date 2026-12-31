@@ -1,0 +1,9 @@
+# Engine 2.1.9 qualification — phase B inventory correction
+
+The first integration run correctly stopped before launch: 5/5 native receipts and exact guarded 2.1.8 init PASS; two unexpected plugins. The user's complete directory listing and SHA-256 receipt identify 15 actual plugin Lua files plus foxik_native_menu.lua. The missing entries in the tester (not missing on disk) were foxik_feature_relative_path.lua and foxik_minimap_startup.lua.
+
+Independent source reconciliation: 15/15 SHA-256 matches against local release sources, including the relative-path FXU payload, exact 641-byte startup plugin reconstructed from the supplied listing (two blank lines), and the unchanged channel updater template with the already installed Xcode Python path substituted. The upstream minimap is still required to match the previous Git blob b16e80afeff11109246c8355ca0b2bf15218e5e6 and now also the reported SHA-256 f6fe092ec21d429bf144a046fc95a5c017b562e5bbc56b0545f098751241b515; actual byte check happens on Mac. This is not a blind allowlist of reported hashes.
+
+Integration v2 adds both verified plugin source pins and their load checks, checks relative-path command registration, and prints names of unexpected plugins. Unknown or modified plugins still cause STOP. No original user files are removed or modified; no loosening of the original project guard or native checks. 16 Lua source checks plus guarded init, 33 integration rows per language (66 total). Existing constraints on isolated profile and no live updater/key/documents remain.
+
+Actual local evidence: 31 Python fixture assertions PASS (including rejection of changes or missing files for both added plugins and the second minimap hash), Python compilation and texluac syntax for the probe and startup plugin PASS. Real full integration on Mac remains unexecuted. Installer SHA-256 57ccf057ea44aab6b0ba3255c7cb9374a2b1767dfb35d1a5403098d3005d90f2. No engine cutover or main/catalog change.
