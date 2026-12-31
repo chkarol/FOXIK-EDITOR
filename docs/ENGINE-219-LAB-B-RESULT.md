@@ -1,0 +1,5 @@
+# Engine 2.1.9 — LAB B acceptance receipt
+
+User supplied actual Mac Integration v2 output: 16 exact Lua pins and guarded init, 5/5 native receipts, official DMG digest and image verification, read-only mount, ARM64/signature checks PASS. PL/Graphite 33/33 and EN/Light 33/33 PASS (66/66). All fifteen plugins loaded; native menu, file panels, close tab readiness, command registration, language, key bindings, fixture open, sort, keymap undo/redo/restore, bookmarks, guard after reload, no external process and no startup error reported PASS. Temporary DMG and profiles removed according to runner output. Screenshot shows synthetic EN/Light workspace and FOXIK welcome screen. No live migration performed.
+
+Remaining gates: native Cocoa keyboard event dispatch, actual file dialogs and cancel behavior, menu interactions, minimap and layout, system appearance, updater execution in isolation, audit of shell invocations and symlink-sensitive file operations. Current LAB03 remains 2.1.8; use trusted files/projects only until security qualification. No production catalog change. Do not equate automatic integration with native UI acceptance.
