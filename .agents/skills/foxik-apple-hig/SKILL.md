@@ -50,3 +50,7 @@ Act as a Senior Apple UI/UX Designer and Apple-platform architect. Treat the cur
 - https://developer.apple.com/design/human-interface-guidelines/sf-symbols
 - https://developer.apple.com/design/human-interface-guidelines/accessibility
 - https://developer.apple.com/documentation/accessibility/testing-system-accessibility-features-in-your-app
+
+## Product direction — functional reference vs design reference
+
+Sublime Text is the functional and workflow reference: fast startup, responsive editing, dense configurable workspace, project sidebar, tabs, minimap, command palette, multi-selection, powerful search, keyboard navigation, extensibility. Apple Design and macOS HIG are the visual and interaction reference: native chrome, semantic appearance, typography, spacing, predictable controls and accessibility. FOXIK Editor retains its own identity and orange accent. Do not copy Sublime Text artwork or UI pixel-for-pixel, import its proprietary assets, or sacrifice editing density or performance for decoration. Do not turn the Mac editor into an enlarged iOS interface. Prefer measured, incremental native integration over an unjustified engine rewrite.
