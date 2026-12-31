@@ -1,0 +1,11 @@
+# Code Navigation 1 — go to declarations in current file
+
+Candidate, after user acknowledgement of Editor Tools 3.1; no full 3.1 runtime test inferred. Adds Goto > Symbol in File… / Przejdź do > Symbol w pliku… and matching command palette entry. Reuses the existing keyboard-navigable picker, with localized declaration types, names and line numbers. Selecting a result moves caret to identifier and scrolls to the line; no text mutation, save, clipboard or undo changes. Rechecks view, document change ID, line table, syntax and source line before jumping.
+
+First scope: named PHP functions/methods, classes, interfaces, traits and enums; Python def/class; JavaScript named function/class declarations; Lua named function declarations. Uses sequential Lite XL tokenizer state to mask comment/string tokens, then bounded pattern matching of line-start declarations. Not an AST/LSP, not project-wide; ASCII identifiers only in this candidate, no JS arrow functions, class-method shorthand, multiline declarations or guaranteed mixed-language template coverage. Supported extensions php/js/mjs/cjs/py/lua with a nonempty active syntax. Limits: 5000 lines, 256 KiB, 4096 bytes per line, 500 symbols, approximate 350 ms pre-line scan budget (not a hard per-tokenizer timeout); if exceeded, report no complete index rather than silently truncating. No persistent index. Folding deferred because layout, minimap, scroll and selection need joint qualification.
+
+Installer replaces only exact Editor Tools 3.1 native menu Lua and retains exact old bytes for rollback. Checks existing pinned doc/command/view/contextmenu engine files, tokenizer blob 3168a4fcc46f1b660ea9c9ec02e0e041ebbd7ac0 and native menu receipt. No new app, DMG, compile, network use by installer or signed catalog modification.
+
+Actual Linux evidence: texluac syntax and Python ASCII compile PASS; 198 previous regression assertions and 52 additional navigation assertions PASS in mocked Lua (tokenizer API simulated, actual Lite XL syntax definitions not exercised); 9 Python installer fixture checks PASS (install, repeat, rollback, repeat, reinstall, local modification, symlink, modified dependency, settings preservation). Real macOS tokenizer, rendering, keyboard and accessibility acceptance pending.
+
+Installer SHA-256 e8979a6f2af42268634a5f7b7eb10142c70ff7cf6d6d455401dd7deed79f0fa9.
