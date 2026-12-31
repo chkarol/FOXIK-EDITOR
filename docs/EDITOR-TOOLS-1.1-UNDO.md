@@ -1,0 +1,9 @@
+# Editor Tools 1.1 — undo isolation
+
+User report: sorting succeeds, but Cmd+Z returns to the start rather than only undoing the last action. A matching failure was reproduced with the Lite XL v2.1.8 pop_undo algorithm and simulated document operations: paste, then sort within the default 0.3-second merge timeout, then undo clears the document. Actual timing and possible duplicate native shortcut dispatch on the user's Mac remain unverified.
+
+Candidate isolates each explicit line operation by assigning one distinct negative timestamp to its four newly generated engine undo records. Native input uses a nonnegative performance-counter timestamp; the engine propagates original record times during undo/redo. This preserves existing typing grouping and does not change global undo settings. Requires positive undo_merge_timeout below 1,000,000 seconds and at least four undo records; refuses the operation with a localized warning otherwise. This intentionally uses pinned engine internals; requalify on any engine upgrade. No changes to native shortcuts. Existing Redo is Cmd+Y (or Edit > Redo), not yet Cmd+Shift+Z.
+
+Tests run in Linux: reproduced old failure; 27 assertions using upstream pop_undo control flow and simulated document edit operations (paste/sort, undo/redo, separate consecutive tools, trim/no-op, ordinary typing, unsupported config); 47 regression mock assertions; 8 installer fixtures; Python and Lua syntax PASS. Actual Mac runtime, shortcut event count, real engine selection restoration and undo/redo remain pending.
+
+In-place installer requires exact Editor Tools 1 plugin/menu and engine baseline. Replaces only the plugin, supports --rollback to exact prior bytes, preserves settings/documents/native module/online catalog. No new app, DMG, compile or publication. SHA-256 b3494ae9db7b21956e097ae1e69bbd214afeb6339d45225bc3b182446f95d2e3.
