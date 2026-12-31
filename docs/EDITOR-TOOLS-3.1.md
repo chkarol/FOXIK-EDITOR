@@ -1,0 +1,9 @@
+# Editor Tools 3.1 — direct bookmarks and document context menu
+
+User screenshot confirms an existing bookmark marker and untranslated document right-click menu. Candidate adds a plain single click on the narrow margin to the left of line numbers (up to 12 logical pt, limited to existing padding) to toggle the bookmark on that line; other clicks and modifiers are delegated. Right-click on an actual code line adds Add/Remove Bookmark / Dodaj/Usuń zakładkę targeting the clicked line, not the caret. Preserve selection and document history. Reject stale target after document/view change. Blank space after EOF or scrollbar does not get a bookmark action.
+
+Localize the eight known default document context-menu labels at opening time, based on the existing PL/EN preference. Preserve actual existing keyboard shortcut labels and third-party entries. Recalculate menu width from text metrics. The tree sidebar and other context menus are outside this patch; document context menu remains custom Lite XL rendering, not AppKit. No persistent bookmarks yet.
+
+Installer replaces only exact Editor Tools 3 menu Lua, with embedded rollback, verifies native menu receipt, document engine and upstream context-menu blobs (core/contextmenu.lua 8b3f3fb2525780260d4906cf4a836909966cf85c; plugins/contextmenu.lua 26afbb574769625a4f9a12fb087a79b2f503c9ec). No native compilation, app bundle changes or signed catalog modification.
+
+Linux evidence: 198 total Lua mock assertions (including 141 prior regression assertions and new click, language, sizing, selection, stale target checks); 10 installer fixture assertions; Python ASCII syntax and texluac syntax PASS. Actual Mac interaction, visual geometry and VoiceOver remain unverified. Installer SHA-256 cd7a6bcbb13bb65fc04276a9805f72ff27413bb478bde9e989ef1f52c14649de.
