@@ -1,0 +1,7 @@
+# Close confirmation 1 — PL/EN native warning
+
+User reports successful Editor Tools 2 installation; screenshot shows untranslated legacy unsaved document quit warning. Clipboard history runtime acceptance remains pending.
+
+Candidate adds one Lua user plugin wrapping core.confirm_close_docs (quit/restart/group close). No change to core files or individual DocView:try_close. Clean documents delegate to original. Dirty document warning uses existing native AppKit alert bridge, localized strings, explicit discard and safe Cancel default; fallback localized NagView initializes underline_progress and both keyboard defaults to Cancel. No automatic save or discard, no document/path logging by this plugin. Existing visible NagView prevents opening a second confirmation. Existing prefs and native alert receipt and engine Git blob d10166a034743ea59732c2d3b761271cb305bb2e verified by installer. No compile, app bundle or signed channel changes.
+
+Actual tests: texluac syntax, Python ASCII syntax PASS; 38 Lua mock assertions including both languages, clean/dirty, confirm/cancel, multi-doc, fallback and argument forwarding; 8 installer fixture checks (install, repeat, rollback, repeat, reinstall, local modification, symlink, preference preservation). Actual macOS runtime, native alert keyboard behavior, close/restart and accessibility pending. Installer SHA-256 87884f5195e78f0133236a866a8cb85d295d3a33287486acbfcdb9f6cfe5f16e.
