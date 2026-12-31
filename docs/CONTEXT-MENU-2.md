@@ -1,0 +1,9 @@
+# Context Menu 2 — project localization and direct editor actions
+
+User confirmed Code Navigation 1 works on macOS; comprehensive language, accessibility and navigation regression not independently verified.
+
+Candidate after that acceptance: localize seven known project tree context-menu commands in PL/EN at menu-open time, preserve original predicates, handlers, keyboard bindings and third-party labels. Explicitly distinguish permanent deletion from removing a folder from the project. This patch does not change underlying file operations or their confirmation dialogs; the legacy permanent-delete warning remains a separate safety/UI task. Add Paste from History and Symbol in File to document context menu for real code lines, only if commands are valid and available height permits; preserve bookmark click behavior. Recheck target document/view/change before invoking optional actions. Reuse existing Lite XL custom context menus, not native AppKit. No new keyboard shortcuts. Folding deferred pending coordinated layout/minimap/scroll qualification.
+
+Installer updates exact Code Navigation 1 menu Lua only, checks pinned engine, existing tools and native menu receipt plus project tree blob 63c0fd46fc5087ad615771741389371f8cd6eb84. Embedded exact prior menu enables rollback. No app bundle, settings, documents, native compilation or signed channel modifications.
+
+Actual Linux evidence: texluac syntax and Python ASCII compile PASS; 250 prior Lua mock assertions and 37 new context-menu assertions PASS, including PL/EN, third-party labels, original dispatch, stale target, availability and narrow height. 9 installer fixture assertions PASS (install, repeat, rollback, repeat, reinstall, local modification, symlink, modified dependency, settings preservation). Native runtime, actual dimensions, visibility of menus and VoiceOver remain untested. Installer SHA-256 ce9bd48d25d32fabba30b3770847c3451d211bea812094646284f33c0d96b09a.
